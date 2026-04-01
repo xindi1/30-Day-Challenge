@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#eaf2ff" />
+  <title>30-Day Challenge</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <p class="eyebrow">Life OS Starter</p>
+          <h1>30-Day Challenge</h1>
+          <p class="subtitle">One commitment. Thirty days. Fast daily check-in.</p>
+        </div>
+        <button id="themeToggle" class="btn btn-ghost btn-small" type="button">Blue Mode</button>
+      </div>
+    </header>
+
+    <main class="stack">
+      <section class="card">
+        <div class="section-head">
+          <h2>Challenge Setup</h2>
+          <p>Create or restart one challenge at a time.</p>
+        </div>
+
+        <form id="setupForm" class="stack-sm">
+          <label class="field">
+            <span>Challenge name</span>
+            <input id="challengeName" name="challengeName" type="text" maxlength="80" placeholder="Example: No sugar" required />
+          </label>
+
+          <label class="field">
+            <span>Reason for challenge</span>
+            <textarea id="challengeReason" name="challengeReason" maxlength="240" placeholder="Why this matters right now"></textarea>
+          </label>
+
+          <button class="btn btn-primary" type="submit">Start Challenge</button>
+        </form>
+      </section>
+
+      <section id="activeChallenge" class="card hidden">
+        <div class="section-head">
+          <h2>Today</h2>
+          <p id="challengeLabel">Challenge</p>
+        </div>
+
+        <div class="status-band">
+          <div>
+            <p class="label">Current day</p>
+            <p id="dayNumber" class="metric">Day 1</p>
+          </div>
+          <div>
+            <p class="label">Status</p>
+            <p id="todayStatus" class="metric">Not logged</p>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progressText">0 / 30 days logged</span>
+            <span id="daysLeft">30 days left</span>
+          </div>
+          <div class="progress-bar" aria-hidden="true">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="completeBtn" class="btn btn-primary" type="button">✅ Complete Today</button>
+          <button id="missBtn" class="btn btn-secondary" type="button">❌ Miss Today</button>
+        </div>
+
+        <div class="stack-sm top-gap">
+          <div class="info-block">
+            <p class="label">Why this challenge</p>
+            <p id="reasonText" class="body-copy">No reason added yet.</p>
+          </div>
+          <div class="info-block">
+            <p class="label">Last check-in</p>
+            <p id="lastCheckIn" class="body-copy">No check-in yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="summaryCard" class="card hidden">
+        <div class="section-head">
+          <h2>Challenge Summary</h2>
+          <p>Track streaks, completion rate, and state.</p>
+        </div>
+
+        <div class="status-band">
+          <div>
+            <p class="label">Current streak</p>
+            <p id="currentStreak" class="metric">0</p>
+          </div>
+          <div>
+            <p class="label">Completion rate</p>
+            <p id="completionRate" class="metric">0%</p>
+          </div>
+        </div>
+
+        <div class="inline-row">
+          <span id="challengeState" class="pill">Active</span>
+          <span id="startedOn" class="pill">Started today</span>
+        </div>
+
+        <div class="actions">
+          <button id="restartBtn" class="btn btn-ghost" type="button">Restart Challenge</button>
+          <button id="exportBtn" class="btn btn-secondary" type="button">Export JSON</button>
+        </div>
+      </section>
+
+      <section id="historyCard" class="card hidden">
+        <div class="section-head">
+          <h2>30-Day Grid</h2>
+          <p>Each day stays visible from start to finish.</p>
+        </div>
+        <div id="historyGrid" class="history-grid"></div>
+      </section>
+
+      <section id="failureCard" class="card hidden">
+        <div class="section-head">
+          <h2>Failure Moment Capture</h2>
+          <p>If the challenge breaks, capture what happened in one short note.</p>
+        </div>
+
+        <label class="field">
+          <span>What caused the miss?</span>
+          <textarea id="failureNote" maxlength="220" placeholder="Example: I stayed out late and lost the routine."></textarea>
+        </label>
+
+        <button id="saveFailureNoteBtn" class="btn btn-primary" type="button">Save Failure Note</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

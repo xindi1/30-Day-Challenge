@@ -1,0 +1,21 @@
+{
+  "name": "30-Day Challenge",
+  "short_name": "Challenge30",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f8ff",
+  "theme_color": "#eaf2ff",
+  "description": "A simple 30-day challenge tracker.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
